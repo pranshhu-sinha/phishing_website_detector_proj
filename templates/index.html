@@ -1,0 +1,81 @@
+
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Website Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+        .card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 450px;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        input[type=text] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .phishing { background: #fee2e2; color: #b91c1c; }
+        .legitimate { background: #dcfce7; color: #15803d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Phishing Website Detector</h1>
+        <form method="POST">
+            <input type="text" name="url" placeholder="Paste a URL, e.g. http://example.com"
+                   value="{{ url_input }}" required>
+            <button type="submit">Check URL</button>
+        </form>
+ 
+        {% if result %}
+            <div class="result {{ 'phishing' if result == 'Phishing' else 'legitimate' }}">
+                {% if result == 'Phishing' %}
+                    ⚠️ This URL looks like PHISHING
+                {% else %}
+                    ✅ This URL looks LEGITIMATE
+                {% endif %}
+                <br>
+                <span style="font-weight: normal; font-size: 13px;">Confidence: {{ confidence }}%</span>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
